@@ -37,8 +37,8 @@ NETWORK_NAME="postgres-test-$$"
 SERVER_NAME="postgres-server-$$"
 TLS_SERVER_NAME="postgres-tls-$$"
 
-SERVER_VERSIONS="15 16 17 18"
-NEWEST_VERSION=18
+SERVER_VERSIONS="15 16 17 18 19"
+NEWEST_VERSION=19
 UNSUPPORTED_VERSION=14
 
 ADMIN_PASSWORD="admin-secret"
@@ -222,7 +222,7 @@ version_probe_uses_the_newest_installed_client() {
   mkdir -m 0755 "${WORK_DIR}/no-client"
 
   ! run_job -v "${WORK_DIR}/no-client:/usr/lib/postgresql/${NEWEST_VERSION}:ro" \
-    && grep -q "PostgreSQL ${NEWEST_VERSION} isn't supported; this image has clients for 15 to 18" "${LOG_FILE}" \
+    && grep -q "PostgreSQL ${NEWEST_VERSION} isn't supported; this image has clients for 15 to 19" "${LOG_FILE}" \
     && ! grep -q "to read the server's version" "${LOG_FILE}" \
     && target_is_empty \
     && staging_is_empty
@@ -232,7 +232,7 @@ unsupported_server_is_refused() {
   prepare
 
   ! run_job \
-    && grep -q "PostgreSQL ${UNSUPPORTED_VERSION} isn't supported; this image has clients for 15 to 18" "${LOG_FILE}" \
+    && grep -q "PostgreSQL ${UNSUPPORTED_VERSION} isn't supported; this image has clients for 15 to 19" "${LOG_FILE}" \
     && target_is_empty \
     && staging_is_empty
 }

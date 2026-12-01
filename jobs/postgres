@@ -102,7 +102,7 @@ SERVER_MAJOR=$((SERVER_VERSION_NUMBER / 10000))
 CLIENT_BIN_DIRECTORY="${POSTGRES_BIN_DIRECTORY}/${SERVER_MAJOR}/bin"
 
 [ -x "${CLIENT_BIN_DIRECTORY}/pg_dump" ] \
-  || fatal "PostgreSQL ${SERVER_MAJOR} isn't supported; this image has clients for 15 to 18"
+  || fatal "PostgreSQL ${SERVER_MAJOR} isn't supported; this image has clients for 15 to 19"
 
 DUMP_PATH="${STAGING_DIRECTORY}/dump.custom"
 

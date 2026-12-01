@@ -173,7 +173,7 @@ COPY --from=pgdg-key /tmp/pgdg.asc /usr/share/postgresql-common/pgdg/apt.postgre
 
 RUN echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt trixie-pgdg main" > /etc/apt/sources.list.d/pgdg.list \
 	&& apt-get update \
-	&& apt-get install -y --no-install-recommends postgresql-client-15 postgresql-client-16 postgresql-client-17 postgresql-client-18 \
+	&& apt-get install -y --no-install-recommends postgresql-client-15 postgresql-client-16 postgresql-client-17 postgresql-client-18 postgresql-client-19 \
 	&& rm -rf /var/lib/apt/lists/*
 
 # LD_BIND_NOW makes the dynamic linker resolve every symbol at start-up, so a client with a missing
