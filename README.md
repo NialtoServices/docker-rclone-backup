@@ -8,7 +8,7 @@ Each image is `ghcr.io/nialtoservices/rclone-backup/<image>`, and does one thing
 |---|---|---|
 | [`files`](#files) | One directory, or one rclone remote path, with `rclone sync` | A mirror of the source |
 | [`sqlite`](#sqlite) | One SQLite database file, snapshotted while the application runs | `<file name>.zst` |
-| [`postgres`](#postgresql) | One PostgreSQL database, servers 15 to 18 | `<database>.dump` |
+| [`postgres`](#postgresql) | One PostgreSQL database, servers 15 to 19 | `<database>.dump` |
 | [`mariadb`](#mariadb) | One MariaDB database, servers 10.11, 11.4, 11.8 and 12.3 | `<database>.sql.zst` |
 | [`mysql`](#mysql) | One MySQL database, servers 8.4 and 9.x | `<database>.sql.zst` |
 
@@ -256,7 +256,7 @@ Stop the application, replace its database file with the restored one (removing 
 
 ## PostgreSQL
 
-The `postgres` image dumps one PostgreSQL database with `pg_dump --format=custom` and uploads it to the target as `<database>.dump` (`app.dump` for a database called `app`). Servers 15, 16, 17 and 18 are supported. Before each run the image asks the server for its version and uses the `pg_dump` of that same major, so the dump is always taken by a matching client. A server of any other version, including one newer than the image, is refused with a message naming its version. The archive is checked with `pg_restore --list` before it is uploaded, and a dump that fails the check is not uploaded.
+The `postgres` image dumps one PostgreSQL database with `pg_dump --format=custom` and uploads it to the target as `<database>.dump` (`app.dump` for a database called `app`). Servers 15, 16, 17, 18 and 19 are supported. Before each run the image asks the server for its version and uses the `pg_dump` of that same major, so the dump is always taken by a matching client. A server of any other version, including one newer than the image, is refused with a message naming its version. The archive is checked with `pg_restore --list` before it is uploaded, and a dump that fails the check is not uploaded.
 
 | Variable | Description |
 |---|---|
