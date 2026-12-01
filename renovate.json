@@ -6,7 +6,9 @@
   "ignorePresets": [
     ":ignoreModulesAndTests"
   ],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "semanticCommits": "disabled",
   "customManagers": [
     {
