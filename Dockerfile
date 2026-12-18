@@ -22,7 +22,7 @@ FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af6
 # their place, and neither family's client stands in for the other's. The 9.7 LTS client dumps and
 # restores every supported server, 8.4 to 9.x. The client is always an LTS release and moves only to
 # the next LTS, because an innovation release stops receiving fixes once the next one arrives.
-FROM mysql:9.7@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb AS mysql-oracle
+FROM mysql:9.7@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0 AS mysql-oracle
 
 # rclone must be verifiable back to its publisher's signing key, which only the official release zip
 # allows. The zip is verified against the PGP-signed SHA256SUMS, and that signature against the
