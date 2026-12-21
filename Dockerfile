@@ -16,7 +16,7 @@
 
 # The base must be glibc-based, for the MySQL client copied from Oracle's image, and have PGDG
 # packages for every supported PostgreSQL major on one release. Debian has both.
-FROM debian:trixie-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 AS debian
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS debian
 
 # Oracle's MySQL clients come from the official image rather than Debian, which carries MariaDB's in
 # their place, and neither family's client stands in for the other's. The 9.7 LTS client dumps and
