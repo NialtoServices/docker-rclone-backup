@@ -85,9 +85,9 @@ FROM debian AS supercronic
 
 ARG TARGETARCH
 # renovate: datasource=github-releases depName=aptible/supercronic extractVersion=^v(?<version>.+)$
-ARG SUPERCRONIC_VERSION=0.2.51
-ARG SUPERCRONIC_SHA256_AMD64=cc232108374e8e2b537045f2d5eaa1229f619db314c3ba6a14d38b35dc0aa123
-ARG SUPERCRONIC_SHA256_ARM64=4ae22576a78223d8ccdf5f3b3660a5cbb5288416bf0ca96afc4a36d195932b94
+ARG SUPERCRONIC_VERSION=0.2.52
+ARG SUPERCRONIC_SHA256_AMD64=e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f
+ARG SUPERCRONIC_SHA256_ARM64=24b5a952bd025cb4d49f900b9c68e3d7c525e155296b08457cb9bc6514be2a1d
 
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends ca-certificates curl \
